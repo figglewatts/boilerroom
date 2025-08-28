@@ -1,0 +1,17 @@
+"AppBuild"
+{
+    "AppID" "{{.AppID}}"
+    "Desc" "{{.Description}}"
+
+	"Preview" "{{if .Preview}}1{{else}}0{{end}}"
+    "Local" ""
+    "SetLive" "{{.Branch}}"
+    "ContentRoot" "{{.ContentPath}}"
+    "BuildOutput" "{{.OutputPath}}"
+    "Depots"
+    {
+        {{- range .Depots}}
+        "{{.ID}}" "{{.ScriptPath}}"
+        {{- end}}
+    }
+}
